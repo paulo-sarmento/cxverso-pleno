@@ -1,0 +1,31 @@
+<mat-card class="distribution-card">
+  <mat-card-header>
+    <mat-icon mat-card-avatar>pie_chart</mat-icon>
+    <mat-card-title>Distribuição por Tipo</mat-card-title>
+    <mat-card-subtitle>Diversificação da carteira</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="chart-container" *ngIf="investments && investments.length > 0">
+      <canvas #chartCanvas></canvas>
+    </div>
+
+    <div class="empty-state" *ngIf="!investments || investments.length === 0">
+      <mat-icon>donut_large</mat-icon>
+      <p>Nenhum investimento encontrado</p>
+    </div>
+
+    <div class="summary-list" *ngIf="investments && investments.length > 0">
+      <div class="summary-item" *ngFor="let item of getSummary()">
+        <div class="summary-color" [style.background-color]="item.color"></div>
+        <div class="summary-content">
+          <span class="summary-type">{{ item.tipo }}</span>
+          <span class="summary-value">{{
+            item.valor | currency : "BRL" : "symbol" : "1.2-2"
+          }}</span>
+        </div>
+        <span class="summary-percentage">{{ item.percentage }}%</span>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

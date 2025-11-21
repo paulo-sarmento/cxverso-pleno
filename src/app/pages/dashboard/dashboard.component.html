@@ -1,0 +1,86 @@
+<div class="dashboard-container">
+  <mat-toolbar color="primary" class="toolbar">
+    <div class="toolbar-content">
+      <div class="toolbar-left">
+        <mat-icon class="logo">account_balance</mat-icon>
+        <span class="title">CAIXA Investimentos</span>
+      </div>
+      <div class="toolbar-right">
+        <span class="user-info" *ngIf="user">{{ user.email }}</span>
+        <button mat-icon-button (click)="onLogout()" aria-label="Sair">
+          <mat-icon>logout</mat-icon>
+        </button>
+      </div>
+    </div>
+  </mat-toolbar>
+
+  <div class="loading-overlay" *ngIf="loading">
+    <mat-spinner diameter="60"></mat-spinner>
+    <p>Carregando dados...</p>
+  </div>
+
+  <div class="dashboard-content" *ngIf="!loading">
+    <div class="welcome-section">
+      <h1>Bem-vindo ao seu Dashboard</h1>
+      <p>Acompanhe seus investimentos e simule novas aplicações</p>
+    </div>
+
+    <div class="stats-cards">
+      <div class="stat-card">
+        <mat-icon>account_balance_wallet</mat-icon>
+        <div class="stat-content">
+          <span class="stat-label">Total Investido</span>
+          <span class="stat-value">{{
+            getTotalInvested() | currency : "BRL" : "symbol" : "1.2-2"
+          }}</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <mat-icon>trending_up</mat-icon>
+        <div class="stat-content">
+          <span class="stat-label">Rentabilidade Média</span>
+          <span class="stat-value">{{ getAverageReturn() }}%</span>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <mat-icon>inventory_2</mat-icon>
+        <div class="stat-content">
+          <span class="stat-label">Total de Ativos</span>
+          <span class="stat-value">{{ investments.length }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-layout">
+      <div class="grid-item profile">
+        <app-risk-profile [profile]="riskProfile"></app-risk-profile>
+      </div>
+
+      <div class="grid-item chart">
+        <app-investment-chart
+          [investments]="investments"
+        ></app-investment-chart>
+      </div>
+
+      <div class="grid-item distribution">
+        <app-distribution-chart
+          [investments]="investments"
+        ></app-distribution-chart>
+      </div>
+
+      <div class="grid-item products">
+        <app-product-list
+          [products]="recommendedProducts"
+          (simulate)="onProductSimulate($event)"
+        >
+        </app-product-list>
+      </div>
+
+      <div class="grid-item simulator">
+        <app-investment-simulator></app-investment-simulator>
+      </div>
+    </div>
+  </div>
+</div>

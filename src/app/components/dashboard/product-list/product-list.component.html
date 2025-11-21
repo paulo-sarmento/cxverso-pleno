@@ -1,0 +1,50 @@
+<mat-card class="product-list-card">
+  <mat-card-header>
+    <mat-icon mat-card-avatar>shopping_bag</mat-icon>
+    <mat-card-title>Produtos Recomendados</mat-card-title>
+    <mat-card-subtitle>Baseado no seu perfil de risco</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="products-grid" *ngIf="products && products.length > 0">
+      <div class="product-card" *ngFor="let product of products">
+        <div class="product-header">
+          <div class="product-info">
+            <h3 class="product-name">{{ product.nome }}</h3>
+            <span class="product-type">{{ product.tipo }}</span>
+          </div>
+          <mat-chip [style.background-color]="getRiskColor(product.risco)">
+            {{ product.risco }}
+          </mat-chip>
+        </div>
+
+        <div class="product-details">
+          <div class="detail-item">
+            <mat-icon>trending_up</mat-icon>
+            <div class="detail-content">
+              <span class="detail-label">Rentabilidade</span>
+              <span class="detail-value"
+                >{{ (product.rentabilidade * 100).toFixed(2) }}% a.a.</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <button
+          mat-raised-button
+          color="primary"
+          class="simulate-button"
+          (click)="onSimulate(product)"
+        >
+          <mat-icon>calculate</mat-icon>
+          Simular Investimento
+        </button>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="!products || products.length === 0">
+      <mat-icon>inventory_2</mat-icon>
+      <p>Nenhum produto disponível</p>
+    </div>
+  </mat-card-content>
+</mat-card>

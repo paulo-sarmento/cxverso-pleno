@@ -1,0 +1,45 @@
+<mat-card class="risk-profile-card" *ngIf="profile">
+  <mat-card-header>
+    <mat-icon mat-card-avatar [style.color]="getProfileColor()">
+      {{ getProfileIcon() }}
+    </mat-icon>
+    <mat-card-title>Perfil de Risco</mat-card-title>
+    <mat-card-subtitle>Análise do seu perfil de investidor</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="profile-info">
+      <div class="profile-badge" [style.background-color]="getProfileColor()">
+        <span class="profile-name">{{ profile.perfil }}</span>
+      </div>
+
+      <p class="profile-description">{{ profile.descricao }}</p>
+
+      <div class="score-section">
+        <div class="score-header">
+          <span class="score-label">Pontuação de Risco</span>
+          <span class="score-value">{{ profile.pontuacao }}/100</span>
+        </div>
+        <mat-progress-bar
+          mode="determinate"
+          [value]="profile.pontuacao"
+          [color]="getProgressColor()"
+        >
+        </mat-progress-bar>
+      </div>
+
+      <div class="characteristics">
+        <h3>Características do Perfil</h3>
+        <div class="characteristic-list">
+          <div
+            class="characteristic-item"
+            *ngFor="let char of getCharacteristics()"
+          >
+            <mat-icon>{{ char.icon }}</mat-icon>
+            <span>{{ char.text }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>
